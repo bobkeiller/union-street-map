@@ -43,6 +43,22 @@ CSV change and run:
 
 See `docs/DATA-MANAGEMENT.md` for the full editing and approval process.
 
+## Edit historic trails in geojson.io
+
+The Change Map loads its Historic Trail routes from
+`data/historic-trails.geojson`. To tidy the routes visually:
+
+1. Open <https://geojson.io>.
+2. Drag `data/historic-trails.geojson` onto the map.
+3. Select a trail and move, add or remove its route points.
+4. Choose **Save > GeoJSON** and replace the existing file with the download.
+5. Run `node scripts/validate-historic-trails.mjs`.
+6. Preview `change-map.html` through the local HTTP server before publishing.
+
+Keep each feature as a `LineString`, retain its `name`, `year` and
+`investmentType` properties, and do not combine separate trails into one
+feature. Coordinates in GeoJSON are stored as longitude followed by latitude.
+
 ## Publish with GitHub Pages
 
 1. Create a public GitHub repository named `union-street-map`.
@@ -62,8 +78,10 @@ a pull request is opened.
 
 - `index.html` — map application.
 - `data/union-street-units.csv` — editable property register.
+- `data/historic-trails.geojson` — GeoJSON routes used by the Change Map.
 - `union-street-*.js` — map geometry and linked mapping records.
 - `scripts/validate-data.mjs` — property-register validation.
+- `scripts/validate-historic-trails.mjs` — Historic Trail GeoJSON validation.
 - `Publish Unit Updates.command` — guided validation and GitHub publication.
 - `docs/DATA-MANAGEMENT.md` — maintenance procedure and field definitions.
 

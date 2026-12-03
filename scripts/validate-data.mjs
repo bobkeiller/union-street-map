@@ -80,8 +80,8 @@ for (const [offset, row] of records.entries()) {
   else ids.add(record.unit_id);
   if (!record.status) errors.push(`Line ${line}: status is required.`);
   else if (!statuses.has(record.status)) errors.push(`Line ${line}: invalid status "${record.status}".`);
-  if (record.note && !vacantStatuses.has(record.status)) {
-    errors.push(`Line ${line}: note is only allowed for a vacant property.`);
+  if (record.note && !marketedStatuses.has(record.status)) {
+    errors.push(`Line ${line}: note is only allowed for a vacant or occupied-to-let property.`);
   }
   if (record.letting_agent && !marketedStatuses.has(record.status)) {
     errors.push(`Line ${line}: letting_agent is only allowed for a vacant or occupied-to-let property.`);
@@ -102,8 +102,8 @@ for (const [offset, row] of records.entries()) {
     errors.push(`Line ${line}: property_image is required when photograph details are supplied.`);
   }
   if (record.property_image) {
-    if (!vacantStatuses.has(record.status)) {
-      errors.push(`Line ${line}: property_image is only allowed for a vacant property.`);
+    if (!marketedStatuses.has(record.status)) {
+      errors.push(`Line ${line}: property_image is only allowed for a vacant or occupied-to-let property.`);
     }
     if (!/^images\/vacant-units\/[a-z0-9][a-z0-9._-]*\.(?:png|jpe?g|webp)$/i.test(record.property_image)) {
       errors.push(`Line ${line}: property_image must be a PNG, JPEG or WebP file in images/vacant-units/.`);
